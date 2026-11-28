@@ -41,7 +41,7 @@ function cardHTML(p, i, animate) {
   const openTxt = p.posed != null
     ? `<span class="n">${(p.year - p.posed).toLocaleString("en-US")}</span><span class="u">years open<br>posed ${esc(posed)}</span>`
     : (posed ? `<span class="u">Posed: ${esc(posed)}</span>` : "");
-  return `<article class="card${animate ? " enter" : ""}" data-who="${p.who}" style="animation-delay:${i * 80}ms">
+  return `<article class="card${animate ? " enter" : ""}" data-who="${p.who}" style="animation-delay:${i * 90}ms">
     <div class="card-top">
       <span class="field">${esc(p.field)}</span>
       <span class="badges">
@@ -114,7 +114,7 @@ function render() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (firstRender || reduce) { paint(!firstRender && !reduce); firstRender = false; return; }
   cardsEl.classList.add("leaving");
-  swapTimer = setTimeout(() => paint(true), 170);
+  swapTimer = setTimeout(() => paint(true), 230);
 }
 
 function go(i) {

@@ -63,9 +63,9 @@ img { max-width: 100%; }
   -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%);
           mask-image: radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%);
 }
-.glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; will-change: transform; }
+.glow { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .22; will-change: transform; }
 .glow.a { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: var(--c1); animation: drift-a 22s ease-in-out infinite alternate; }
-.glow.b { width: 45vw; height: 45vw; right: -14vw; bottom: -20vw; background: var(--c2); opacity: .35; animation: drift-b 26s ease-in-out infinite alternate; }
+.glow.b { width: 45vw; height: 45vw; right: -14vw; bottom: -20vw; background: var(--c2); opacity: .14; animation: drift-b 26s ease-in-out infinite alternate; }
 @keyframes drift-a { to { transform: translate(8vw, 6vw) scale(1.1); } }
 @keyframes drift-b { to { transform: translate(-6vw, -8vw) scale(1.15); } }
 
@@ -73,7 +73,7 @@ img { max-width: 100%; }
   position: relative; z-index: 1;
   height: 100%;
   display: grid; grid-template-rows: auto 1fr;
-  max-width: 1320px; margin: 0 auto;
+  max-width: 1440px; margin: 0 auto;
   padding-left: max(20px, env(safe-area-inset-left, 0px));
   padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
@@ -89,7 +89,7 @@ header {
   background: linear-gradient(135deg, var(--c1), var(--c2));
   display: grid; place-items: center; color: var(--bg);
   font: 800 20px/1 var(--display);
-  box-shadow: 0 8px 30px -8px var(--c1);
+  
 }
 .brand h1 { font: 800 24px/1.1 var(--display); margin: 0; letter-spacing: -0.02em; }
 .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
@@ -97,7 +97,6 @@ header {
 .filters {
   display: flex; flex-wrap: wrap; gap: 4px; padding: 4px;
   background: var(--glass); border: 1px solid var(--line); border-radius: 999px;
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .filters button {
   font: 500 13px/1 var(--body); color: var(--muted);
@@ -115,7 +114,7 @@ header {
 button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
 
 /* ---------- stage ---------- */
-.stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; }
+.stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; }
 .left { min-height: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 28px; padding-block: 16px 32px; }
 .year-col { display: flex; flex-direction: column; padding-top: 1vh; min-width: 0; }
 
@@ -127,18 +126,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-of
 
 .year {
   font-family: var(--display); font-weight: 800;
-  font-size: clamp(92px, 13vw, 208px);
+  font-size: clamp(110px, 15vw, 250px);
   letter-spacing: -0.06em;
   display: flex; margin: 6px 0 0 -0.05em;
   font-variant-numeric: lining-nums tabular-nums;
-  filter: drop-shadow(0 12px 40px color-mix(in srgb, var(--c1) 45%, transparent));
 }
 .digit {
   height: 1.08em; overflow: hidden; display: inline-block;
-  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
 }
-.digit .reel { display: flex; flex-direction: column; transition: transform .85s var(--ease); }
+.digit .reel { display: flex; flex-direction: column; transition: transform .9s var(--ease); will-change: transform; }
 .digit .reel span {
   height: 1.08em; line-height: 1.08em; display: block; text-align: center;
   background: linear-gradient(160deg, #fff 0%, var(--c1) 55%, var(--c2) 100%);
@@ -157,7 +155,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-of
 .year-nav button {
   font: 500 14px/1 var(--body); color: var(--fg); cursor: pointer;
   background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px;
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   transition: border-color .25s, transform .25s var(--ease), background .25s;
 }
 .year-nav button:hover:not(:disabled) { border-color: var(--c1); transform: translateY(-1px); background: var(--glass-hi); }
@@ -189,8 +186,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-of
 .thumb {
   position: absolute; right: 1px; top: 0; width: 14px; height: 14px; border-radius: 50%;
   background: linear-gradient(135deg, var(--c1), var(--c2));
-  box-shadow: 0 0 0 4px var(--bg), 0 0 22px var(--c1);
-  transition: transform .65s var(--ease); pointer-events: none;
+  box-shadow: 0 0 0 4px var(--bg);
+  transition: transform .7s var(--ease); will-change: transform; pointer-events: none;
 }
 
 /* ---------- cards ---------- */
@@ -202,26 +199,24 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-of
 }
 .card {
   position: relative; isolation: isolate;
-  background: linear-gradient(180deg, var(--glass-hi), var(--glass));
-  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: 14px;
   padding: 24px 26px 20px;
   display: grid; gap: 12px;
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  box-shadow: 0 20px 50px -30px rgba(0,0,0,.8);
-  transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+  transition: border-color .4s var(--ease);
 }
 .card::before { /* soft color wash in the corner, tinted by who solved it */
   content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tint) 18%, transparent), transparent 60%);
+  background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--tint) 7%, transparent), transparent 55%);
 }
 .card[data-who="human"] { --tint: var(--c1); }
 .card[data-who="computer"] { --tint: var(--comp); }
 .card[data-who="ai"] { --tint: var(--ai); }
-.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tint) 55%, transparent); box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--tint) 60%, transparent); }
-.card.enter { animation: rise .6s var(--ease) both; }
-.cards.leaving .card { animation: fall .18s ease-in both; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
-@keyframes fall { to { opacity: 0; transform: translateY(-10px); } }
+.card:hover { border-color: color-mix(in srgb, var(--tint) 40%, transparent); }
+.card.enter { animation: rise .75s var(--ease) both; will-change: transform, opacity; }
+.cards.leaving .card { animation: fall .22s cubic-bezier(.4,0,1,1) both; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes fall { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
 
 .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .field { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -229,7 +224,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-of
 .badge { font: 600 12px/1 var(--body); padding: 6px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
 .badge.human { color: var(--human); background: rgba(203,213,225,.10); border-color: rgba(203,213,225,.18); }
 .badge.computer { color: var(--comp); background: rgba(45,226,200,.10); border-color: rgba(45,226,200,.28); }
-.badge.ai { color: #fff; background: linear-gradient(135deg, #8B5CF6, var(--ai)); box-shadow: 0 0 18px -4px var(--ai); }
+.badge.ai { color: #fff; background: linear-gradient(135deg, #8B5CF6, var(--ai)); }
 .badge.status { color: var(--warn); background: rgba(255,200,87,.10); border-color: rgba(255,200,87,.3); }
 
 .card h2 { font: 700 26px/1.12 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
