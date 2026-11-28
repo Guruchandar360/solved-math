@@ -3,12 +3,15 @@
 let PROBLEMS = [];
 
 const WHO_LABEL = { human: "Human", computer: "Computer-assisted", ai: "AI" };
-const ERA = y =>
-  y < 1950 ? "Before computers: pen, paper and proof." :
-  y < 1990 ? "Computers enter the proof." :
-  y < 2010 ? "The great conjectures start to fall." :
-  y < 2025 ? "SAT solvers and big collaborations." :
-  "AI joins the search.";
+// Each era of history has its own name, line and color pair (drives the year gradient and the background glow).
+const ERAS = [
+  { until: 1950, name: "The pen-and-paper era", line: "Before computers: pen, paper and proof.", c1: "#FFB547", c2: "#FF5E7E" },
+  { until: 1990, name: "The machine age", line: "Computers enter the proof.", c1: "#FF7A59", c2: "#E14BFF" },
+  { until: 2010, name: "The great conjectures", line: "The famous ones start to fall.", c1: "#38BDF8", c2: "#8B5CF6" },
+  { until: 2025, name: "Big collaborations", line: "SAT solvers, Polymath and huge teams.", c1: "#A3E635", c2: "#22D3EE" },
+  { until: 1e9, name: "The AI era", line: "AI joins the search.", c1: "#B78BFF", c2: "#FF5FCB" },
+];
+const eraOf = y => ERAS.find(e => y < e.until);
 
 const $ = id => document.getElementById(id);
 const yearEl = $("year"), cardsEl = $("cards"), ticksEl = $("ticks"), rail = $("rail"), thumb = $("thumb");
@@ -23,7 +26,7 @@ for (let i = 0; i < 4; i++) {
 }
 function setYear(y) {
   String(y).padStart(4, "0").split("").forEach((n, i) => {
-    yearEl.children[i].firstChild.style.transform = `translateY(-${n * 1.12}em)`;
+    yearEl.children[i].firstChild.style.transform = `translateY(-${n * 1.08}em)`;
   });
   yearEl.setAttribute("aria-label", String(y));
 }
@@ -35,10 +38,10 @@ function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 function cardHTML(p, i, animate) {
   const posed = p.posed == null ? (p.posedLabel || "") :
     (p.posedLabel || (p.posed < 0 ? `${-p.posed} BC` : String(p.posed)));
-  const openFor = p.posed == null ? "" :
-    `Open <b>${(p.year - p.posed).toLocaleString("en-US")}</b> years · posed ${esc(posed)}`;
-  const openTxt = openFor || (posed ? `Posed: ${esc(posed)}` : "");
-  return `<article class="card${animate ? " enter" : ""}" style="animation-delay:${i * 70}ms">
+  const openTxt = p.posed != null
+    ? `<span class="n">${(p.year - p.posed).toLocaleString("en-US")}</span><span class="u">years open<br>posed ${esc(posed)}</span>`
+    : (posed ? `<span class="u">Posed: ${esc(posed)}</span>` : "");
+  return `<article class="card${animate ? " enter" : ""}" data-who="${p.who}" style="animation-delay:${i * 80}ms">
     <div class="card-top">
       <span class="field">${esc(p.field)}</span>
       <span class="badges">
@@ -95,7 +98,11 @@ function render() {
 
   const items = visible().filter(p => p.year === y);
   $("count").innerHTML = `<b>${items.length}</b> problem${items.length === 1 ? "" : "s"} solved`;
-  $("era").textContent = ERA(y);
+  const era = eraOf(y);
+  $("era").textContent = era.line;
+  $("era-name").textContent = era.name;
+  document.documentElement.style.setProperty("--c1", era.c1);
+  document.documentElement.style.setProperty("--c2", era.c2);
   try { history.replaceState(null, "", "#y" + y); } catch (e) {}
 
   const paint = animate => {
