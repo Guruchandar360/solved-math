@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Famous open problems in mathematics, and the year each one was solved, including recent AI solutions.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Solved: Open Problems by Year</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a graph-paper ledger. Giant year pinned left, that year's solved problems on the right, a timeline slider docked at the bottom. */
+:root {
+  --bg: #F3F5F8;
+  --grid: rgba(43, 75, 217, 0.07);
+  --fg: #121A2C;
+  --muted: #586179;
+  --rule: #D7DCE6;
+  --surface: #FFFFFF;
+  --accent: #2B4BD9;
+  --ai: #7A3FD1;
+  --ai-soft: #EFE7FB;
+  --comp: #0F766E;
+  --comp-soft: #E2F3F1;
+  --human: #586179;
+  --human-soft: #E9ECF2;
+  --warn: #A15C00;
+  --warn-soft: #FBF0DD;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1220; --grid: rgba(142, 162, 255, 0.06); --fg: #E8ECF5; --muted: #98A1B8; --rule: #232B40; --surface: #141B2D;
+    --accent: #8EA2FF; --ai: #C4A1FF; --ai-soft: #2A2044; --comp: #5EC9BB; --comp-soft: #12302D; --human: #A4ADC4; --human-soft: #1E2638;
+    --warn: #F0B45A; --warn-soft: #33270F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1220; --grid: rgba(142, 162, 255, 0.06); --fg: #E8ECF5; --muted: #98A1B8; --rule: #232B40; --surface: #141B2D;
+  --accent: #8EA2FF; --ai: #C4A1FF; --ai-soft: #2A2044; --comp: #5EC9BB; --comp-soft: #12302D; --human: #A4ADC4; --human-soft: #1E2638;
+  --warn: #F0B45A; --warn-soft: #33270F; color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px; padding-block: 20px 8px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand h1 { font-family: var(--display); font-weight: 700; font-size: 26px; margin: 0; letter-spacing: -0.01em; }
+.brand .qed { font-family: var(--mono); color: var(--accent); font-size: 18px; }
+.brand p { margin: 0; color: var(--muted); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button {
+  font: 500 13px/1 var(--body); color: var(--muted);
+  background: transparent; border: 1px solid var(--rule); border-radius: 999px;
+  padding: 8px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.filters button .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.filters button[data-f="human"] .dot { background: var(--human); }
+.filters button[data-f="computer"] .dot { background: var(--comp); }
+.filters button[data-f="ai"] .dot { background: var(--ai); }
+.filters button[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); background: var(--surface); }
+.filters button:focus-visible, .nav button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- stage ---------- */
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+}
+.left {
+  min-height: 0;
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 28px;
+  padding-block: 12px 28px;
+}
+.year-col {
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding-top: 2vh; min-width: 0;
+}
+.year {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(88px, 12.5vw, 196px);
+  letter-spacing: -0.04em;
+  display: flex;
+  font-variant-numeric: lining-nums;
+  margin-left: -0.04em;
+}
+/* each digit is a vertical reel of 0-9 that rolls into place */
+.digit {
+  height: 1.12em; overflow: hidden; display: inline-block;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.digit .reel { display: flex; flex-direction: column; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.digit .reel span { height: 1.12em; line-height: 1.12em; display: block; text-align: center; }
+.year-nav { display: flex; gap: 8px; margin-top: 20px; }
+.year-nav button {
+  font: 500 13px/1 var(--body); color: var(--fg);
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 999px;
+  padding: 9px 14px; cursor: pointer;
+}
+.year-nav button:hover { border-color: var(--fg); }
+.year-nav button:disabled { opacity: .35; cursor: default; border-color: var(--rule); }
+.year-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.keys { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 10px; }
+.digit:nth-child(2) .reel { transition-delay: .04s; }
+.digit:nth-child(3) .reel { transition-delay: .08s; }
+.digit:nth-child(4) .reel { transition-delay: .12s; }
+.year-meta { margin-top: 18px; display: grid; gap: 6px; }
+.count { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.count b { color: var(--fg); font-weight: 500; }
+.era { font-size: 15px; color: var(--muted); max-width: 34ch; }
+
+.cards {
+  min-height: 0; overflow-y: auto;
+  padding: 12px 6px 32px 0;
+  display: flex; flex-direction: column; gap: 16px;
+  scrollbar-width: thin;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 20px 22px 18px;
+  display: grid; gap: 10px;
+}
+.card.enter { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; }
+.cards.leaving .card { animation: fall .18s ease-in both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fall { to { opacity: 0; transform: translateY(-8px); } }
+
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.field { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font: 500 12px/1 var(--body); padding: 5px 8px; border-radius: 4px; white-space: nowrap; }
+.badge.human { color: var(--human); background: var(--human-soft); }
+.badge.computer { color: var(--comp); background: var(--comp-soft); }
+.badge.ai { color: var(--ai); background: var(--ai-soft); }
+.badge.status { color: var(--warn); background: var(--warn-soft); }
+.card h2 { font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.card p { margin: 0; max-width: 62ch; }
+.solver { font-size: 14px; color: var(--muted); }
+.solver strong { color: var(--fg); font-weight: 600; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.open { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.open b { color: var(--fg); font-weight: 500; }
+.card a { color: var(--accent); font-size: 13px; text-decoration: none; font-weight: 500; }
+.card a:hover { text-decoration: underline; }
+.empty { color: var(--muted); padding: 24px 0; }
+
+/* ---------- vertical year rail (a ruler: oldest at top, newest at bottom) ---------- */
+.rail {
+  position: relative; min-height: 0;
+  touch-action: none; user-select: none; cursor: ns-resize;
+}
+.rail::before { /* the ruler spine */
+  content: ""; position: absolute; top: 6px; bottom: 6px; right: 7px; width: 1px; background: var(--rule);
+}
+.rail ol {
+  list-style: none; margin: 0; padding: 0; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.rail li { display: flex; }
+.ry {
+  all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  font-family: var(--mono); font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums;
+  color: var(--muted); opacity: .55;
+  transition: opacity .25s, color .25s, transform .35s cubic-bezier(.22,1,.36,1);
+}
+.ry .t { width: 8px; height: 1px; background: currentColor; transition: width .35s cubic-bezier(.22,1,.36,1); flex: none; }
+.ry.ai .t { background: var(--ai); height: 2px; }
+.ry.ai .lbl::after { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--ai); margin-left: 4px; vertical-align: 1px; }
+.ry:hover { opacity: 1; color: var(--fg); }
+.ry.near { opacity: .85; }
+.ry.on { opacity: 1; color: var(--accent); font-weight: 500; transform: translateX(-4px); }
+.ry.on .t { width: 16px; background: var(--accent); height: 2px; }
+.ry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.thumb { /* glowing marker that glides along the spine */
+  position: absolute; right: 2px; top: 0; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 18px var(--accent);
+  transition: transform .6s cubic-bezier(.22,1,.36,1); pointer-events: none;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 820px) {
+  .app { height: auto; min-height: 100%; }
+  .stage { grid-template-columns: 1fr; gap: 8px; }
+  .left { grid-template-columns: 1fr; gap: 8px; padding-bottom: 0; }
+  .rail { order: 2; overflow-x: auto; cursor: default; touch-action: pan-x; padding-block: 8px 12px; scrollbar-width: none; }
+  .rail::before, .thumb { display: none; }
+  .rail ol { flex-direction: row; gap: 14px; height: auto; width: max-content; }
+  .ry { flex-direction: column-reverse; gap: 6px; font-size: 12px; }
+  .ry .t { width: 1px; height: 8px; }
+  .ry.on { transform: translateY(-2px); }
+  .ry.on .t { width: 2px; height: 14px; }
+  .year { font-size: clamp(80px, 26vw, 150px); }
+  .keys { display: none; }
+  .cards { overflow: visible; padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .digit .reel, .thumb, .ry, .ry .t { transition: none; }
+  .card.enter, .cards.leaving .card { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="qed" aria-hidden="true">∎</span>
+      <div>
+        <h1>Solved</h1>
+        <p>Famous open problems in mathematics, and the year each one fell.</p>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Who solved it">
+      <button id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button id="f-human" data-f="human" aria-pressed="false"><span class="dot"></span>Human</button>
+      <button id="f-computer" data-f="computer" aria-pressed="false"><span class="dot"></span>Computer-assisted</button>
+      <button id="f-ai" data-f="ai" aria-pressed="false"><span class="dot"></span>AI</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="left">
+      <nav class="rail" id="rail" aria-label="Choose a year">
+        <span class="thumb" id="thumb" aria-hidden="true"></span>
+        <ol id="ticks"></ol>
+      </nav>
+      <section class="year-col" aria-live="polite">
+        <div class="year" id="year" aria-label=""></div>
+        <div class="year-meta">
+          <div class="count" id="count"></div>
+          <div class="era" id="era"></div>
+        </div>
+        <div class="year-nav">
+          <button id="prev">↑ Earlier</button>
+          <button id="next">Later ↓</button>
+        </div>
+        <div class="keys">Drag the ruler, scroll over the year, or use the arrow keys</div>
+      </section>
+    </div>
+    <section class="cards" id="cards"></section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
